@@ -1,0 +1,381 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>me485_project</title>
+<meta name="generator" content="MATLAB 23.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2024-01-05">
+<meta name="DC.source" content="me485_project.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">this code shows me the values of my sound files and creates a graph to</a>
+</li>
+<li>
+<a href="#2">these are my parameters</a>
+</li>
+<li>
+<a href="#3">assigning notes their frequency values so the graph can be written</a>
+</li>
+<li>
+<a href="#4">fourier transform values</a>
+</li>
+<li>
+<a href="#5">these help graph the fourier spectrum of the audio files</a>
+</li>
+<li>
+<a href="#6">finds the max amplitude of the 1st note</a>
+</li>
+<li>
+<a href="#7">identify note 1</a>
+</li>
+<li>
+<a href="#8">2nd note identification</a>
+</li>
+<li>
+<a href="#9">3rd note identification</a>
+</li>
+<li>
+<a href="#10">4th note identification</a>
+</li>
+<li>
+<a href="#11">5th note identification</a>
+</li>
+</ul>
+</div>
+<h2 id="1">this code shows me the values of my sound files and creates a graph to</h2>
+<p>identify the audio frequency</p>
+<pre class="codeinput">clc
+clear <span class="string">all</span>
+close <span class="string">all</span>
+</pre>
+<h2 id="2">these are my parameters</h2>
+<pre class="codeinput">[audio_in,sample_frequency]=audioread(<span class="string">'a_harmonic_minor.mp3'</span>); <span class="comment">%changing the sound name</span>
+mm=[];
+frequency_list=[];
+sample_time=1/sample_frequency;
+t=(1:6000)*sample_time;
+N=length(t);
+</pre>
+<h2 id="3">assigning notes their frequency values so the graph can be written</h2>
+<pre class="codeinput">note_names=[<span class="string">'C0'</span>,<span class="string">'G1'</span>,<span class="string">'G2'</span>,<span class="string">'D3'</span>,<span class="string">'G3'</span>,<span class="string">'B3'</span>,<span class="string">'D4'</span>,<span class="string">'F4'</span>,<span class="string">'G4'</span>,<span class="string">'A4'</span>,<span class="string">'B4'</span>, <span class="string">'C5'</span>,<span class="string">'B5'</span>, <span class="string">'E6'</span> <span class="string">'D7'</span>];
+note_frequency=[16 49 98 146 196 246 293 349 390 441 493 522 987 1323 2349];
+</pre>
+<h2 id="4">fourier transform values</h2>
+<pre class="codeinput">
+<span class="keyword">for</span>(k=1:N)
+    <span class="keyword">for</span>(n=1:N)
+        y1(n)=audio_in(n).*exp(-1i*2*pi*((-N/2)+n-1)*((-N/2)+k-1)/N);
+    <span class="keyword">end</span>
+    mm=[mm sum(y1)];
+<span class="keyword">end</span>
+</pre>
+<h2 id="5">these help graph the fourier spectrum of the audio files</h2>
+<pre class="codeinput">f=sample_frequency.*(-N/2:N/2-1)/N;
+figure
+grid <span class="string">on</span>
+y=2*abs(mm)/N;
+plot(f,y,<span class="string">'r'</span>,<span class="string">'lineWidth'</span>,2);
+title(<span class="string">'Musical Spectum'</span>)
+xlabel(<span class="string">'Frequency'</span>)
+ylabel(<span class="string">'Amplitude'</span>)
+</pre>
+<img vspace="5" hspace="5" src="me485_project_01.png" alt=""> <h2 id="6">finds the max amplitude of the 1st note</h2>
+<pre class="codeinput">amplitude_array=2*abs(mm)/N;
+maximum_amplitude=max(amplitude_array);
+txt0=[<span class="string">'1st Maximum Amplitude is : '</span>,num2str(maximum_amplitude)];
+disp(txt0)
+dominant_frequency=round(f(y==max(amplitude_array)));
+txt1=[<span class="string">'1st Dominant Frequency is : '</span>,num2str(dominant_frequency(1,2)),<span class="string">' Hz'</span>];
+disp(txt1)
+frequency_list=[frequency_list dominant_frequency(1,2)];
+</pre>
+<pre class="codeoutput">1st Maximum Amplitude is : 0.016679
+1st Dominant Frequency is : 441 Hz
+</pre>
+<h2 id="7">identify note 1</h2>
+<pre class="codeinput">pos=find(note_frequency==dominant_frequency(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=[<span class="string">'Note Name = '</span>,alphabett,numm];
+disp(name)
+</pre>
+<pre class="codeoutput">Note Name = A4
+</pre>
+<h2 id="8">2nd note identification</h2>
+<pre class="codeinput">amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude2 = amplitude_array_sorted(1,end-1);
+txt2=[<span class="string">'2nd Maximum Amplitude is : '</span>,num2str(maximum_amplitude2)];
+disp(txt2)
+dominant_frequency2=round(f(y==maximum_amplitude2));
+txt3=[<span class="string">'2nd Dominant Frequency is : '</span>,num2str(dominant_frequency2(1,2)),<span class="string">' Hz'</span>];
+disp(txt3)
+frequency_list=[frequency_list dominant_frequency2(1,2)];
+
+pos=find(note_frequency==dominant_frequency2(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=[<span class="string">'Note Name = '</span>,alphabett,numm];
+disp(name)
+</pre>
+<pre class="codeoutput">2nd Maximum Amplitude is : 0.004868
+2nd Dominant Frequency is : 2668 Hz
+Note Name = 
+</pre>
+<h2 id="9">3rd note identification</h2>
+<pre class="codeinput">amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude3 = amplitude_array_sorted(1,end-2);
+txt4=[<span class="string">'3rd Maximum Amplitude is : '</span>,num2str(maximum_amplitude3)];
+disp(txt4)
+dominant_frequency3=round(f(y==maximum_amplitude3));
+txt5=[<span class="string">'3rd Dominant Frequency is : '</span>,num2str(dominant_frequency3(1,2)),<span class="string">' Hz'</span>];
+disp(txt5)
+frequency_list=[frequency_list dominant_frequency3(1,2)];
+
+pos=find(note_frequency==dominant_frequency3(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=[<span class="string">'Note Name = '</span>,alphabett,numm];
+disp(name)
+</pre>
+<pre class="codeoutput">3rd Maximum Amplitude is : 0.0041886
+3rd Dominant Frequency is : 434 Hz
+Note Name = 
+</pre>
+<h2 id="10">4th note identification</h2>
+<pre class="codeinput">amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude4 = amplitude_array_sorted(1,end-3);
+txt6=[<span class="string">'4th Maximum Amplitude is : '</span>,num2str(maximum_amplitude4)];
+disp(txt6)
+dominant_frequency4=round(f(y==maximum_amplitude4));
+txt7=[<span class="string">'4th Dominant Frequency is : '</span>,num2str(dominant_frequency4(1,2)),<span class="string">' Hz'</span>];
+disp(txt7)
+frequency_list=[frequency_list dominant_frequency4(1,2)];
+
+pos=find(note_frequency==dominant_frequency4(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=[<span class="string">'Note Name = '</span>,alphabett,numm];
+disp(name)
+</pre>
+<pre class="codeoutput">4th Maximum Amplitude is : 0.0027938
+4th Dominant Frequency is : 1323 Hz
+Note Name = E6
+</pre>
+<h2 id="11">5th note identification</h2>
+<pre class="codeinput">amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude5 = amplitude_array_sorted(1,end-4);
+txt8=[<span class="string">'5th Maximum Amplitude is : '</span>,num2str(maximum_amplitude5)];
+disp(txt8)
+dominant_frequency5=round(f(y==maximum_amplitude5));
+txt9=[<span class="string">'5th Dominant Frequency is : '</span>,num2str(dominant_frequency5(1,2)),<span class="string">' Hz'</span>];
+disp(txt9)
+frequency_list=[frequency_list dominant_frequency5(1,2)];
+
+pos=find(note_frequency==dominant_frequency5(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=[<span class="string">'Note Name = '</span>,alphabett,numm];
+disp(name)
+</pre>
+<pre class="codeoutput">5th Maximum Amplitude is : 0.0022493
+5th Dominant Frequency is : 426 Hz
+Note Name = 
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2023b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% this code shows me the values of my sound files and creates a graph to 
+% identify the audio frequency
+clc
+clear all
+close all
+ %% these are my parameters
+[audio_in,sample_frequency]=audioread('a_harmonic_minor.mp3'); %changing the sound name
+mm=[];
+frequency_list=[];
+sample_time=1/sample_frequency;
+t=(1:6000)*sample_time;
+N=length(t);
+
+%% assigning notes their frequency values so the graph can be written
+note_names=['C0','G1','G2','D3','G3','B3','D4','F4','G4','A4','B4', 'C5','B5', 'E6' 'D7'];
+note_frequency=[16 49 98 146 196 246 293 349 390 441 493 522 987 1323 2349];
+
+%% fourier transform values
+for(k=1:N)
+    for(n=1:N)
+        y1(n)=audio_in(n).*exp(-1i*2*pi*((-N/2)+n-1)*((-N/2)+k-1)/N);
+    end 
+    mm=[mm sum(y1)];
+end
+
+%% these help graph the fourier spectrum of the audio files
+f=sample_frequency.*(-N/2:N/2-1)/N;
+figure
+grid on
+y=2*abs(mm)/N;
+plot(f,y,'r','lineWidth',2);
+title('Musical Spectum')
+xlabel('Frequency')
+ylabel('Amplitude')
+
+%% finds the max amplitude of the 1st note
+amplitude_array=2*abs(mm)/N;
+maximum_amplitude=max(amplitude_array);
+txt0=['1st Maximum Amplitude is : ',num2str(maximum_amplitude)];
+disp(txt0)
+dominant_frequency=round(f(y==max(amplitude_array)));
+txt1=['1st Dominant Frequency is : ',num2str(dominant_frequency(1,2)),' Hz'];
+disp(txt1)
+frequency_list=[frequency_list dominant_frequency(1,2)];
+
+%% identify note 1
+pos=find(note_frequency==dominant_frequency(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=['Note Name = ',alphabett,numm];
+disp(name)
+%% 2nd note identification 
+amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude2 = amplitude_array_sorted(1,end-1);
+txt2=['2nd Maximum Amplitude is : ',num2str(maximum_amplitude2)];
+disp(txt2)
+dominant_frequency2=round(f(y==maximum_amplitude2));
+txt3=['2nd Dominant Frequency is : ',num2str(dominant_frequency2(1,2)),' Hz'];
+disp(txt3)
+frequency_list=[frequency_list dominant_frequency2(1,2)];
+
+pos=find(note_frequency==dominant_frequency2(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=['Note Name = ',alphabett,numm];
+disp(name)
+%% 3rd note identification
+amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude3 = amplitude_array_sorted(1,end-2);
+txt4=['3rd Maximum Amplitude is : ',num2str(maximum_amplitude3)];
+disp(txt4)
+dominant_frequency3=round(f(y==maximum_amplitude3));
+txt5=['3rd Dominant Frequency is : ',num2str(dominant_frequency3(1,2)),' Hz'];
+disp(txt5)
+frequency_list=[frequency_list dominant_frequency3(1,2)];
+
+pos=find(note_frequency==dominant_frequency3(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=['Note Name = ',alphabett,numm];
+disp(name)
+
+%% 4th note identification
+amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude4 = amplitude_array_sorted(1,end-3);
+txt6=['4th Maximum Amplitude is : ',num2str(maximum_amplitude4)];
+disp(txt6)
+dominant_frequency4=round(f(y==maximum_amplitude4));
+txt7=['4th Dominant Frequency is : ',num2str(dominant_frequency4(1,2)),' Hz'];
+disp(txt7)
+frequency_list=[frequency_list dominant_frequency4(1,2)];
+
+pos=find(note_frequency==dominant_frequency4(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=['Note Name = ',alphabett,numm];
+disp(name)
+
+%% 5th note identification
+amplitude_array_sorted = unique(amplitude_array);
+maximum_amplitude5 = amplitude_array_sorted(1,end-4);
+txt8=['5th Maximum Amplitude is : ',num2str(maximum_amplitude5)];
+disp(txt8)
+dominant_frequency5=round(f(y==maximum_amplitude5));
+txt9=['5th Dominant Frequency is : ',num2str(dominant_frequency5(1,2)),' Hz'];
+disp(txt9)
+frequency_list=[frequency_list dominant_frequency5(1,2)];
+
+pos=find(note_frequency==dominant_frequency5(1,2));
+numm=note_names(pos*2);
+alphabett=note_names(pos*2-1);
+name=['Note Name = ',alphabett,numm];
+disp(name)
+
+##### SOURCE END #####
+-->
+</body>
+</html>
